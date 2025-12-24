@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Gamebook</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Horní lišta -->
+    <header>
+        <h1>Gamebook</h1>
+        <div class="toolbar">
+            <button id="new-book">Nový Gamebook</button>
+            <button id="save">💾 Uložit</button>
+            <button id="import">📂 Import</button>
+            <input type="file" id="import-file" accept="application/json" hidden>
+        </div>
+    </header>
+
+    <!-- Hlavní rozložení -->
+    <main>
+
+        <!-- Sidebar – seznam stránek -->
+        <aside>
+            <h2>Stránky</h2>
+            <ul id="page-list">
+                <!-- JS doplní např.:
+        <li data-page="1">1 – Úvod</li>
+        -->
+            </ul>
+            <button id="add-page">+ Nová stránka</button>
+            <button id="delete-page">🗑 Smazat stránku</button>
+            <button id="add-multiple">Přidat X stránek</button>
+            <button id="delete-multiple">Smazat X stránek</button>
+        </aside>
+
+        <!-- EDITOR -->
+        <section id="editor">
+
+            <div class="page-info">
+                <span>Strana:</span>
+                <strong id="page-number">1</strong>
+            </div>
+
+            <input type="text" id="page-title" placeholder="Název kapitoly (nepovinné)" />
+
+            <textarea id="page-text" placeholder="Text stránky..."></textarea>
+
+            <div class="links">
+                <h3>Volby (odkazy)</h3>
+                <ul id="link-list">
+                    <!-- JS doplní např.:
+          <li>
+            <input type="text" placeholder="Text volby">
+            <input type="number" placeholder="Cílová strana">
+            <button>✖</button>
+          </li>
+          -->
+                </ul>
+                <button id="add-link">+ Přidat volbu</button>
+            </div>
+
+        </section>
+
+        <!-- HERNÍ REŽIM -->
+        <section id="player" hidden>
+
+            <div class="page-info">
+                <span>Strana:</span>
+                <strong id="play-page-number"></strong>
+            </div>
+
+            <h2 id="play-title"></h2>
+            <div id="play-text"></div>
+
+            <div id="play-links">
+                <!-- JS doplní tlačítka -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

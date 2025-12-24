@@ -1,0 +1,211 @@
+/* ===== ZÁKLAD ===== */
+:root {
+    --bg: #f5f6f8;
+    --panel: #ffffff;
+    --border: #dcdfe3;
+    --primary: #4f46e5;
+    --primary-light: #eef2ff;
+    --danger: #dc2626;
+    --text: #1f2937;
+    --muted: #6b7280;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.toolbar {
+    display: flex;
+    gap: 0.4rem;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#delete-page,
+#delete-multiple {
+    border-color: #fca5a5;
+}
+
+#delete-page:hover,
+#delete-multiple:hover {
+    background: #fee2e2;
+    border-color: var(--danger);
+}
+
+/* ===== LAYOUT ===== */
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    overflow: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+aside {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow-y: auto;
+}
+
+aside h2 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1rem;
+}
+
+#page-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+#page-list li {
+    padding: 0.35rem 0.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+#page-list li:hover {
+    background: var(--primary-light);
+}
+
+#page-list li[style*="bold"] {
+    background: var(--primary-light);
+    font-weight: 600;
+}
+
+/* ===== EDITOR & PLAYER ===== */
+section {
+    padding: 1.2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+/* ===== PAGE INFO ===== */
+.page-info {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ===== INPUTS ===== */
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+textarea {
+    min-height: 240px;
+    resize: vertical;
+}
+
+/* ===== LINKS EDITOR ===== */
+.links {
+    margin-top: 0.5rem;
+}
+
+.links h3 {
+    margin: 0 0 0.4rem 0;
+    font-size: 0.95rem;
+}
+
+.links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.4rem 0;
+}
+
+.links li {
+    display: grid;
+    grid-template-columns: 1fr 110px auto;
+    gap: 0.4rem;
+    margin-bottom: 0.3rem;
+}
+
+.links li button {
+    padding: 0.3rem 0.45rem;
+}
+
+/* ===== PLAYER MODE ===== */
+#player h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+#play-text {
+    white-space: pre-wrap;
+    line-height: 1.5;
+    font-size: 1rem;
+}
+
+#play-links {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#play-links button {
+    text-align: left;
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
