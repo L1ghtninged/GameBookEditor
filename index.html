@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Gamebook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gamebook Studio</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -11,11 +12,19 @@
 
     <!-- Horní lišta -->
     <header>
-        <h1>Gamebook</h1>
+        <div class="brand">
+            <h1>📖 Gamebook</h1>
+            <span id="save-status" class="save-status">Připraveno</span>
+        </div>
+
         <div class="toolbar">
-            <button id="new-book">Nový Gamebook</button>
-            <button id="save">💾 Uložit</button>
-            <button id="import">📂 Import</button>
+            <button id="toggle-mode" class="btn-primary">▶ Hrát</button>
+            <button id="validate-book" title="Zkontrolovat chyby v příběhu">🔍 Kontrola</button>
+            <button id="export-html" title="Exportovat jako samostatnou hru">🎮 Export HTML</button>
+            <button id="save" title="Stáhnout zálohu v JSON">💾 Záloha</button>
+            <button id="import" title="Načíst zálohu JSON">📂 Import</button>
+            <button id="new-book" title="Vytvořit nový prázdný gamebook">✨ Nový</button>
+            <button id="theme-toggle" title="Přepnout světlý / tmavý režim">🌙</button>
             <input type="file" id="import-file" accept="application/json" hidden>
         </div>
     </header>
@@ -25,64 +34,87 @@
 
         <!-- Sidebar – seznam stránek -->
         <aside>
-            <h2>Stránky</h2>
-            <ul id="page-list">
-                <!-- JS doplní např.:
-        <li data-page="1">1 – Úvod</li>
-        -->
-            </ul>
-            <button id="add-page">+ Nová stránka</button>
-            <button id="delete-page">🗑 Smazat stránku</button>
-            <button id="add-multiple">Přidat X stránek</button>
-            <button id="delete-multiple">Smazat X stránek</button>
+            <div class="aside-header">
+                <h2>Stránky (<span id="page-count">1</span>)</h2>
+                <input type="search" id="page-search" placeholder="Hledat číslo nebo název…" />
+            </div>
+
+            <ul id="page-list"></ul>
+
+            <div class="aside-actions">
+                <button id="add-page" class="btn-primary">+ Nová stránka</button>
+                <button id="delete-page" class="btn-danger">🗑 Smazat stránku</button>
+                <div class="aside-actions-row">
+                    <button id="add-multiple">+ Více…</button>
+                    <button id="delete-multiple" class="btn-danger">- Více…</button>
+                </div>
+            </div>
         </aside>
 
         <!-- EDITOR -->
-        <section id="editor">
+        <section id="editor" class="workspace">
+            <div class="paper">
+                <div class="page-meta">
+                    <div class="page-info">
+                        Strana <strong id="page-number">1</strong>
+                    </div>
+                    <label class="checkbox-label" title="Označit jako platný konec (validátor nebude hlásit slepou uličku)">
+                        <input type="checkbox" id="page-is-end" />
+                        <span>Konec příběhu</span>
+                    </label>
+                </div>
 
-            <div class="page-info">
-                <span>Strana:</span>
-                <strong id="page-number">1</strong>
+                <input type="text" id="page-title" class="title-input" placeholder="Název kapitoly (nepovinné)" />
+
+                <textarea id="page-text" class="story-input" placeholder="Zde piš svůj příběh…"></textarea>
+
+                <div class="notes-box">
+                    <label for="page-note">🔒 Poznámka pro autora (v herním režimu se nezobrazuje)</label>
+                    <textarea id="page-note" class="note-input" placeholder="Např. Hráč tu musí mít klíč od brány…"></textarea>
+                </div>
+
+                <div class="links">
+                    <div class="links-header">
+                        <h3>Volby (odkazy)</h3>
+                        <button id="add-link">+ Přidat volbu</button>
+                    </div>
+                    <ul id="link-list"></ul>
+                </div>
             </div>
-
-            <input type="text" id="page-title" placeholder="Název kapitoly (nepovinné)" />
-
-            <textarea id="page-text" placeholder="Text stránky..."></textarea>
-
-            <div class="links">
-                <h3>Volby (odkazy)</h3>
-                <ul id="link-list">
-                    <!-- JS doplní např.:
-          <li>
-            <input type="text" placeholder="Text volby">
-            <input type="number" placeholder="Cílová strana">
-            <button>✖</button>
-          </li>
-          -->
-                </ul>
-                <button id="add-link">+ Přidat volbu</button>
-            </div>
-
         </section>
 
         <!-- HERNÍ REŽIM -->
-        <section id="player" hidden>
+        <section id="player" class="workspace" hidden>
+            <div class="paper player-paper">
+                <div class="page-meta">
+                    <div class="page-info">
+                        Strana <strong id="play-page-number"></strong>
+                    </div>
+                    <div class="player-controls">
+                        <button id="play-back" hidden>← O krok zpět</button>
+                        <button id="play-restart">↺ Od začátku</button>
+                    </div>
+                </div>
 
-            <div class="page-info">
-                <span>Strana:</span>
-                <strong id="play-page-number"></strong>
+                <h2 id="play-title"></h2>
+                <div id="play-text"></div>
+
+                <div id="play-links"></div>
             </div>
-
-            <h2 id="play-title"></h2>
-            <div id="play-text"></div>
-
-            <div id="play-links">
-                <!-- JS doplní tlačítka -->
-            </div>
-
         </section>
 
     </main>
+
+    <!-- Modální okno pro kontrolu chyb -->
+    <div id="validator-modal" class="modal" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Kontrola příběhu</h3>
+                <button id="close-validator">✖</button>
+            </div>
+            <div id="validator-body" class="modal-body"></div>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>
