@@ -20,6 +20,7 @@
         <div class="toolbar">
             <button id="toggle-mode" class="btn-primary">▶ Hrát</button>
             <button id="validate-book" title="Zkontrolovat chyby v příběhu">🔍 Kontrola</button>
+            <button id="export-print" title="Otevřít čistou verzi pro tisk nebo PDF">🖨 Tisk / PDF</button>
             <button id="export-html" title="Exportovat jako samostatnou hru">🎮 Export HTML</button>
             <button id="save" title="Stáhnout zálohu v JSON">💾 Záloha</button>
             <button id="import" title="Načíst zálohu JSON">📂 Import</button>
@@ -48,6 +49,7 @@
                     <button id="add-multiple">+ Více…</button>
                     <button id="delete-multiple" class="btn-danger">- Více…</button>
                 </div>
+                <button id="shuffle-pages" title="Náhodně promíchat čísla stránek kromě startovní">🔀 Zamíchat stránky</button>
             </div>
         </aside>
 
@@ -57,6 +59,7 @@
                 <div class="page-meta">
                     <div class="page-info">
                         Strana <strong id="page-number">1</strong>
+                        <span id="word-count" class="word-count">0 slov</span>
                     </div>
                     <label class="checkbox-label" title="Označit jako platný konec (validátor nebude hlásit slepou uličku)">
                         <input type="checkbox" id="page-is-end" />
@@ -66,11 +69,22 @@
 
                 <input type="text" id="page-title" class="title-input" placeholder="Název kapitoly (nepovinné)" />
 
+                <!-- Obrázek ke stránce -->
+                <div class="image-box">
+                    <div class="image-controls">
+                        <input type="text" id="page-image-url" placeholder="URL obrázku (nebo nahraj soubor vpravo)…" />
+                        <button id="upload-image-btn" type="button" title="Nahrát obrázek z počítače">🖼 Nahrát</button>
+                        <button id="remove-image-btn" type="button" class="btn-danger" hidden title="Odebrat obrázek">✖</button>
+                        <input type="file" id="page-image-file" accept="image/*" hidden />
+                    </div>
+                    <img id="page-image-preview" class="page-image" alt="Náhled obrázku" hidden />
+                </div>
+
                 <textarea id="page-text" class="story-input" placeholder="Zde piš svůj příběh…"></textarea>
 
                 <div class="notes-box">
                     <label for="page-note">🔒 Poznámka pro autora (v herním režimu se nezobrazuje)</label>
-                    <textarea id="page-note" class="note-input" placeholder="Např. Hráč tu musí mít klíč od brány…"></textarea>
+                    <textarea id="page-note" class="note-input" placeholder=""></textarea>
                 </div>
 
                 <div class="links">
@@ -91,12 +105,16 @@
                         Strana <strong id="play-page-number"></strong>
                     </div>
                     <div class="player-controls">
+                        <button id="roll-1d6" title="Hodit jednou šestistěnnou kostkou">🎲 1k6</button>
+                        <button id="roll-2d6" title="Hodit dvěma šestistěnnými kostkami">🎲 2k6</button>
+                        <span id="dice-result" class="dice-result" hidden></span>
                         <button id="play-back" hidden>← O krok zpět</button>
                         <button id="play-restart">↺ Od začátku</button>
                     </div>
                 </div>
 
                 <h2 id="play-title"></h2>
+                <img id="play-image" class="page-image" alt="Ilustrace" hidden />
                 <div id="play-text"></div>
 
                 <div id="play-links"></div>

@@ -274,10 +274,26 @@ aside h2 {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    flex-wrap: wrap;
     font-size: 0.85rem;
     color: var(--muted);
     padding-bottom: 0.6rem;
     border-bottom: 1px solid var(--border);
+}
+
+.page-info {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.word-count {
+    font-size: 0.78rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
 }
 
 .checkbox-label {
@@ -332,6 +348,35 @@ textarea:focus {
     line-height: 1.65;
     min-height: 280px;
     resize: vertical;
+}
+
+/* ===== IMAGE BOX ===== */
+.image-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.image-controls {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.image-controls input {
+    font-size: 0.84rem;
+    padding: 0.42rem 0.6rem;
+}
+
+.page-image {
+    max-width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    align-self: center;
+    background: var(--panel);
 }
 
 /* ===== NOTES BOX ===== */
@@ -389,7 +434,6 @@ textarea:focus {
     margin: 0;
 }
 
-/* Opravený 4-sloupcový grid: text | select | přejít | smazat */
 .links li {
     display: grid;
     grid-template-columns: 1fr 220px auto auto;
@@ -410,7 +454,19 @@ textarea:focus {
 /* ===== PLAYER MODE ===== */
 .player-controls {
     display: flex;
+    align-items: center;
     gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.dice-result {
+    font-weight: 600;
+    font-size: 0.84rem;
+    color: var(--primary);
+    background: var(--primary-light);
+    border: 1px solid var(--primary);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
 }
 
 #play-title {
